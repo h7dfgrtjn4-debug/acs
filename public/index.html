@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ขอจองคิวปรึกษา — สำนักอริย์ภุชงค์</title>
+<style>
+  :root {
+    --ink: #1c2420; --muted: #5d6963; --line: #d5ddd8; --paper: #f6f8f6;
+    --card: #ffffff; --accent: #1f6b52; --warn-bg: #fff6df; --warn-ink: #6b4a00;
+    --err: #a3261d; --ok-bg: #e8f4ee;
+    --s1: 8px; --s2: 13px; --s3: 21px; --s4: 34px; --s5: 55px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.618 system-ui, "Noto Sans Thai", "Sarabun", sans-serif;
+  }
+  .banner {
+    background: var(--warn-bg); color: var(--warn-ink);
+    padding: var(--s2) var(--s3); text-align: center; font-size: 15px;
+  }
+  main { max-width: 618px; margin: 0 auto; padding: var(--s5) var(--s3); }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0 0 var(--s2); }
+  .lead { color: var(--muted); margin: 0 0 var(--s4); }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 13px; padding: var(--s4) var(--s3);
+  }
+  .price { margin: 0 0 var(--s4); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+  .price strong { display: block; font-size: 15px; color: var(--muted); font-weight: 600; }
+  label { display: block; font-weight: 600; margin-bottom: var(--s1); }
+  .hint { font-weight: 400; color: var(--muted); font-size: 15px; }
+  .field { margin-bottom: var(--s3); }
+  input[type=text], textarea {
+    width: 100%; font: inherit; color: inherit; padding: var(--s2);
+    border: 1px solid #8f9b95; border-radius: 8px; background: #fff;
+  }
+  textarea { min-height: 89px; resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 2px;
+  }
+  .err { color: var(--err); font-size: 15px; margin-top: var(--s1); min-height: 0; }
+  .consent { display: flex; gap: var(--s2); align-items: flex-start; }
+  .consent input { width: 21px; height: 21px; margin-top: 4px; flex: none; }
+  .consent label { font-weight: 400; margin: 0; }
+  button {
+    width: 100%; font: inherit; font-weight: 600; color: #fff; background: var(--accent);
+    border: 0; border-radius: 8px; padding: var(--s2) var(--s3); min-height: 55px;
+    cursor: pointer; margin-top: var(--s2);
+  }
+  button[disabled] { background: #7d8c85; cursor: progress; }
+  .notice { border-radius: 8px; padding: var(--s3); margin-top: var(--s3); }
+  .notice.fail { background: #fdecea; color: var(--err); }
+  .done { background: var(--ok-bg); border-radius: 13px; padding: var(--s4) var(--s3); }
+  .done .case { font-size: 26px; font-weight: 700; letter-spacing: .02em; margin: var(--s1) 0 var(--s3); }
+  .small { font-size: 15px; color: var(--muted); margin-top: var(--s4); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="banner" role="note">ชุดทดลองภายใน ยังไม่เปิดรับลูกค้าจริง กรุณาใช้ข้อมูลสมมติเท่านั้น</div>
+<main>
+  <h1>ขอจองคิวปรึกษากับผู้รู้</h1>
+  <p class="lead">ส่งคำขอไว้ก่อน แล้วสำนักจะติดต่อกลับเพื่อแจ้งรายละเอียดและยืนยันนัด คำขอนี้ยังไม่ใช่คิวที่ยืนยันแล้ว</p>
+
+  <section class="card" id="formCard">
+    <p class="price"><strong>ค่าบริการ</strong><span id="price">กำลังโหลด…</span></p>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="name">ชื่อเรียก</label>
+        <input type="text" id="name" name="name" maxlength="80" autocomplete="nickname" required>
+        <div class="err" id="err-name" role="alert"></div>
+      </div>
+      <div class="field">
+        <label for="contact">ช่องทางติดต่อกลับ <span class="hint">เช่น เบอร์โทร หรือ LINE ID</span></label>
+        <input type="text" id="contact" name="contact" maxlength="120" required>
+        <div class="err" id="err-contact" role="alert"></div>
+      </div>
+      <div class="field">
+        <label for="topic">เรื่องที่สนใจปรึกษา</label>
+        <textarea id="topic" name="topic" maxlength="500" required></textarea>
+        <div class="err" id="err-topic" role="alert"></div>
+      </div>
+      <div class="field">
+        <label for="preferredTime">ช่วงเวลาที่สะดวก <span class="hint">ไม่บังคับ</span></label>
+        <input type="text" id="preferredTime" name="preferredTime" maxlength="200">
+        <div class="err" id="err-preferredTime" role="alert"></div>
+      </div>
+      <div class="field">
+        <div class="consent">
+          <input type="checkbox" id="consent" name="consent" required>
+          <label for="consent">ยินยอมให้สำนักใช้ชื่อเรียก ช่องทางติดต่อ และเรื่องที่สนใจ เพื่อประสานนัดหมายเท่านั้น <span id="retention"></span></label>
+        </div>
+        <div class="err" id="err-consent" role="alert"></div>
+      </div>
+      <button type="submit" id="submit">ส่งคำขอจองคิว</button>
+      <div class="notice fail" id="fail" role="alert" hidden></div>
+    </form>
+  </section>
+
+  <section class="done" id="done" role="status" tabindex="-1" hidden>
+    <div>สำนักรับคำขอของคุณแล้ว เลขอ้างอิง</div>
+    <div class="case" id="caseId"></div>
+    <div>คำขอนี้ยังไม่ใช่คิวที่ยืนยัน สำนักจะติดต่อกลับทางช่องทางที่คุณให้ไว้ เพื่อแจ้งรายละเอียดและราคาก่อนยืนยันนัด</div>
+  </section>
+
+  <p class="small">การปรึกษาเป็นเรื่องความเชื่อส่วนบุคคล ไม่รับประกันผล และไม่ใช้แทนคำแนะนำทางการแพทย์ กฎหมาย หรือการเงิน</p>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const form = $('form'), submit = $('submit'), fail = $('fail');
+  const FIELDS = ['name', 'contact', 'topic', 'preferredTime', 'consent'];
+  // One key per form fill: a retry after a failure must not create a second request.
+  const idempotencyKey = crypto.randomUUID();
+
+  fetch('/api/config').then((r) => r.json()).then((c) => {
+    $('price').textContent = c.priceText || 'สำนักจะแจ้งราคาให้ทราบก่อนยืนยันนัด ยังไม่มีการเก็บเงินในขั้นตอนนี้';
+    if (c.retentionText) $('retention').textContent = c.retentionText;
+  }).catch(() => {
+    $('price').textContent = 'สำนักจะแจ้งราคาให้ทราบก่อนยืนยันนัด';
+  });
+
+  function showErrors(fields) {
+    let first = null;
+    for (const f of FIELDS) {
+      const msg = fields[f] || '';
+      $('err-' + f).textContent = msg;
+      $(f).setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg && !first) first = $(f);
+    }
+    if (first) first.focus();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showErrors({});
+    fail.hidden = true;
+    submit.disabled = true;
+    submit.textContent = 'กำลังส่ง…';
+    try {
+      const res = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: $('name').value, contact: $('contact').value, topic: $('topic').value,
+          preferredTime: $('preferredTime').value, consent: $('consent').checked, idempotencyKey,
+        }),
+      });
+      const data = await res.json();
+      if (res.status === 422) { showErrors(data.fields || {}); return; }
+      // Show success only when the server returned a real case ID.
+      if (!res.ok || !data.caseId) throw new Error('not stored');
+      $('caseId').textContent = data.caseId;
+      $('formCard').hidden = true;
+      $('done').hidden = false;
+      $('done').focus();
+    } catch {
+      fail.textContent = 'ยังส่งคำขอไม่สำเร็จ ข้อมูลที่กรอกยังอยู่ครบ กรุณากดส่งอีกครั้ง';
+      fail.hidden = false;
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'ส่งคำขอจองคิว';
+    }
+  });
+})();
+</script>
+</body>
+</html>
